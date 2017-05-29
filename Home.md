@@ -38,7 +38,8 @@ This section describes all usable variables to steer the ansible playbooks. See 
 - `id_group_sapsys`:  System group ID for Linux group sapsys 
 - `pw_user_sapadm_clear`: Password for Linux system user sapadm in clear text
 
-For parallel (not multi-container) instance installation the following dictionary needs to be configured for each member of the scaleout cluster. Look in the examples folder for details
+For parallel (not multi-container) instance installation the following dictionary needs to be configured for each member of the scaleout cluster. Look in the examples folder for details.
+
 
     instances:
      _sid_:                                                        # HANA SID
@@ -63,17 +64,20 @@ The first one is the primary side, the second the secondary side. Three paramete
 - hsr_name
 - hana_instance_hostname
 
-    hsr:
-      _sid_:                                   # SID for deployment
-        hana_instance_hostname: dc2system01    # Instance Hostname for Initial Configuration (Only used on configure System)
-        hana_sid: SID                          # HANA SID (Capital letters, redundant)
-        hana_sid_small: sid                    # HANA SID (lower, redundant)
-        hana_instance_number: 90               # HANA instance Number
-        hana_pw_system_user_clear: System123   # System User Password needed for Configuration of HANA System Replication
-        hsr_name: freetext                     # HSR Name used for unique Systemname in HANA System Replication       
-        hsr_type: PRIMARY                      # Old Type for definition Type (PRIMARY, SECONDARY) (unsued)   
-        hsr_configure: yes                     # Should HSR be configured (unsued)
-        hsr_type_remote_host: _hostname_       # Remote Host for HANA System Replication 
-        hsr_operation_mode: logreplay          # HSR Operation Mode        
-        hsr_replicationmode: sync              # HSR Replication Mode
-        hsr_backup_directory: /hana/shared/{{SID}}/HDB{{hana_instance_number}}/backup/data  # HSR Backup Directory is needed to configure initial HANA System Replication 
+
+>     hsr:
+>       _sid_:                                   # SID for deployment
+>         hana_instance_hostname: dc2system01    # Instance Hostname for Initial Configuration (Only used on configure System)
+>         hana_sid: SID                          # HANA SID (Capital letters, redundant)
+>         hana_sid_small: sid                    # HANA SID (lower, redundant)
+>         hana_instance_number: 90               # HANA instance Number
+>         hana_pw_system_user_clear: System123   # System User Password needed for Configuration of HANA System Replication
+>         hsr_name: freetext                     # HSR Name used for unique Systemname in HANA System Replication       
+>         hsr_type: PRIMARY                      # Old Type for definition Type (PRIMARY, SECONDARY) (unsued)   
+>         hsr_configure: yes                     # Should HSR be configured (unsued)
+>         hsr_type_remote_host: _hostname_       # Remote Host for HANA System Replication 
+>         hsr_operation_mode: logreplay          # HSR Operation Mode        
+>         hsr_replicationmode: sync              # HSR Replication Mode
+>         hsr_backup_directory: /hana/shared/{{SID}}/HDB{{hana_instance_number}}/backup/data  # HSR Backup Directory is needed to configure initial HANA System Replication 
+
+
