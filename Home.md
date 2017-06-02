@@ -92,7 +92,7 @@ When you unpack your installation archives like this, it is save to define hana_
 * `hana_installdir: "{{ installroot + '/' + installversion }}"`
 
 ### Variables to configure HANA deployment
-
+- `deployment_instance: [true|false]` : set this to true, on the host where you want to kick off the HANA installation
 - `hostname`: system hostname, needed for internal tests for Scale-Out and SAP Host Agent, and for multihomed systems. Use `"{{ ansible_hostname }}"` as default value
 - `hana_pw_hostagent_ssl`: Password for SAP Host Agent
 - `id_user_sapadm`: System user ID for Linux user sapadm
